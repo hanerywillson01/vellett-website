@@ -4,6 +4,19 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 0. Canonical 301 Redirects (Remove /pricing/ & Consolidate /blog/ -> /resources/ Guides)
+    if (url.pathname === '/pricing' || url.pathname === '/pricing/') {
+      return Response.redirect(new URL('/services/', url.origin).toString(), 301);
+    }
+    if (url.pathname === '/blog' || url.pathname === '/blog/') {
+      return Response.redirect(new URL('/resources/', url.origin).toString(), 301);
+    }
+    if (url.pathname.startsWith('/blog/')) {
+      const slugPart = url.pathname.slice('/blog/'.length);
+      const targetPath = slugPart ? `/resources/${slugPart.endsWith('/') ? slugPart : slugPart + '/'}` : '/resources/';
+      return Response.redirect(new URL(targetPath, url.origin).toString(), 301);
+    }
+
     // 1. Handle API Route: /api/contact
     if (url.pathname === '/api/contact') {
       if (request.method === 'OPTIONS') {

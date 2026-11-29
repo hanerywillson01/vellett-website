@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors? | Vellett Industrial Catalog Engineering</title>
-  <meta name="description" content="To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable `item_id` keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.">
+  <title>How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors? | Vellett Guides</title>
+  <meta name="description" content="To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable item_id keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.">
   <link rel="canonical" href="https://vellett.com/resources/01-prophet-21-mass-update-excel-import-errors/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors? | Vellett">
-  <meta property="og:description" content="To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable `item_id` keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.">
+  <meta property="og:description" content="To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable item_id keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.">
   <meta property="og:url" content="https://vellett.com/resources/01-prophet-21-mass-update-excel-import-errors/">
   <meta property="og:site_name" content="Vellett Industrial Catalog Engineering">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,7 +37,7 @@
     }
   </script>
   <style>
-    body { background-color: #FBFBF9; color: #09090B; }
+    body { background-color: #FBFBF9; color: #09090B; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
     ::selection { background-color: #18181B; color: #FFFFFF; }
     code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
   </style>
@@ -48,7 +49,7 @@
     {
       "@type": "Article",
       "headline": "How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors?",
-      "description": "Step-by-step engineering guide for industrial distributors on formatting vendor spreadsheets for Epicor Prophet 21 Mass Update without data type errors or margin loss.",
+      "description": "To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable item_id keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.",
       "author": {
         "@type": "Person",
         "name": "Ayush Bijlwan",
@@ -60,39 +61,33 @@
         "url": "https://vellett.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://vellett.com/logo.png"
+          "url": "https://vellett.com/favicon.svg"
         }
       },
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": "https://vellett.com/resources/01-prophet-21-mass-update-excel-import-errors/"
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "Question",
-          "name": "Why does Prophet 21 change part numbers with leading zeros to scientific notation or strip the zero?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Excel treats numbers with leading zeros as integers unless explicitly forced to text format. If opened without proper text delimiter importation, Excel strips the zeros or converts long numbers into scientific notation. Pre-format all part number columns as Text (@) prior to data entry."
-          }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vellett.com/"
         },
         {
-          "@type": "Question",
-          "name": "How do I prevent P21 Mass Update from overwriting existing customer contract pricing?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "P21 separates base price tables from customer-specific contract pricing tables. Importing into inv_loc or supplier_price_page updates standard replacement costs and baseline list prices without altering customer-specific contract library records."
-          }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://vellett.com/resources/"
         },
         {
-          "@type": "Question",
-          "name": "What is the safest way to update pricing across 10+ branch locations?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Export the exact inv_loc records for all target locations, apply price updates with deterministic column calculations, and upload the file with explicit item_id and location_id keys per row rather than using global 'apply-all' triggers."
-          }
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors?",
+          "item": "https://vellett.com/resources/01-prophet-21-mass-update-excel-import-errors/"
         }
       ]
     }
@@ -107,72 +102,87 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
       <div class="flex items-center space-x-4 text-zinc-400">
         <span class="text-zinc-200 font-medium tracking-wide">Vellett Industrial Catalog Engineering LLC</span>
-        <span class="hidden sm:inline text-zinc-600">|</span>
-        <span class="hidden sm:inline">Delaware Registered Entity</span>
-        <span class="hidden sm:inline text-zinc-600">|</span>
-        <span class="hidden sm:inline">Principal Desk: (919) 339-1208</span>
+        <span class="hidden md:inline text-zinc-700">|</span>
+        <span class="hidden md:inline">Wilmington, DE</span>
       </div>
-      <div class="flex items-center space-x-6 text-zinc-400">
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ERP Staging Active</span>
-        <a href="../../contact/" class="text-zinc-200 hover:text-white transition-colors">Direct Desk &rarr;</a>
+      <div class="flex items-center space-x-6">
+        <a href="tel:+19193391208" class="text-zinc-200 hover:text-white font-mono font-semibold flex items-center space-x-1.5 transition-colors group" title="Call Direct: (919) 339-1208">
+          <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span class="text-white underline decoration-zinc-600 underline-offset-2">(919) 339-1208</span>
+        </a>
+        <a href="mailto:inquiries@vellett.com" class="text-zinc-400 hover:text-zinc-200 transition-colors">inquiries@vellett.com</a>
       </div>
     </div>
   </div>
 
-  <!-- Primary Navigation -->
-  <header class="border-b border-zinc-200 bg-parchment sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <a href="../../" class="flex items-center space-x-3">
-          <div class="w-8 h-8 bg-zinc-950 flex items-center justify-center rounded-sm">
-            <span class="font-mono text-base font-bold text-white tracking-tighter">V</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-serif text-2xl font-bold tracking-tight text-zinc-950 leading-none">Vellett</span>
-            <span class="text-[9px] font-mono tracking-widest text-zinc-500 uppercase mt-0.5">Catalog Engineering</span>
-          </div>
-        </a>
+  <!-- Main Navigation Header (Unified Across All Pages) -->
+  <header class="border-b border-zinc-200 bg-white/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <a href="/index.html" class="flex flex-col group py-1">
+        <span class="text-2xl font-bold tracking-tight font-sans text-zinc-950 group-hover:text-zinc-700 transition-colors">VELLETT</span>
+        <span class="text-[10px] tracking-widest uppercase text-zinc-500 font-mono -mt-1">Industrial Catalog Engineering</span>
+      </a>
+      <div class="flex items-center space-x-6 lg:space-x-8">
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+          <a href="/methodology/index.html" class="text-xs lg:text-sm text-zinc-600 hover:text-zinc-950 transition-colors pb-0.5">Methodology</a>
+          <a href="/services/index.html" class="text-xs lg:text-sm text-zinc-600 hover:text-zinc-950 transition-colors pb-0.5">Services</a>
+          <a href="/resources/index.html" class="text-xs lg:text-sm text-zinc-950 font-semibold border-b-2 border-zinc-950 pb-0.5">Guides</a>
+        </nav>
+        <div class="flex items-center space-x-3">
+          <a href="/contact/index.html" class="inline-flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white bg-zinc-950 hover:bg-zinc-800 px-4 sm:px-5 py-2 sm:py-2.5 transition-colors shadow-sm">
+            Request Sample
+          </a>
+          <button type="button" onclick="document.getElementById('mobile-nav-panel').classList.toggle('hidden')" class="md:hidden inline-flex items-center justify-center p-2 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-300 focus:outline-none" aria-label="Toggle navigation menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-700">
-        <a href="../../methodology/" class="hover:text-zinc-950 transition-colors">5-Sheet Method</a>
-        <a href="../../services/" class="hover:text-zinc-950 transition-colors">Services</a>
-        <a href="../../pricing/" class="hover:text-zinc-950 transition-colors">Pricing</a>
-        <a href="../../resources/" class="text-zinc-950 font-semibold border-b-2 border-zinc-950 pb-1">Resources</a>
-        <a href="../../blog/" class="hover:text-zinc-950 transition-colors">Blog</a>
-        <a href="../../contact/" class="hover:text-zinc-950 transition-colors">Contact</a>
-      </nav>
-      <div class="flex items-center space-x-4">
-        <a href="../../contact/" class="inline-flex items-center justify-center px-4 py-2 border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800 text-xs font-mono uppercase tracking-wider transition-colors rounded-sm">
-          Send Sample PDF
+    </div>
+    <div id="mobile-nav-panel" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 sm:px-8 py-6 space-y-4 shadow-lg">
+      <div class="space-y-2">
+        <a href="/methodology/index.html" class="block text-sm text-zinc-700 py-1.5 hover:text-zinc-950 transition-colors">Methodology</a>
+        <a href="/services/index.html" class="block text-sm text-zinc-700 py-1.5 hover:text-zinc-950 transition-colors">Services</a>
+        <a href="/resources/index.html" class="block text-sm text-zinc-950 font-bold py-1.5 hover:text-zinc-950 transition-colors">Guides</a>
+      </div>
+      <div class="pt-4 border-t border-zinc-100">
+        <a href="/contact/index.html" class="block text-center w-full bg-zinc-950 text-white text-xs font-semibold uppercase tracking-wider py-3 hover:bg-zinc-800 transition-colors">
+          Request Free 48-Hr Pilot
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Article Header -->
+  <!-- Guide Header -->
   <main class="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs text-zinc-500">
+      <div class="flex items-center space-x-2">
+        <a href="/index.html" class="hover:text-zinc-950 transition-colors">Home</a>
+        <span class="text-zinc-300">/</span>
+        <a href="/resources/index.html" class="hover:text-zinc-950 transition-colors">Guides</a>
+        <span class="text-zinc-300">/</span>
+        <span class="text-zinc-900 font-semibold truncate">Master Data</span>
+      </div>
+    </nav>
+
     <div class="mb-8">
-      <div class="flex items-center space-x-3 text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">
-        <a href="../" class="text-zinc-700 hover:text-zinc-950 underline">&larr; Resources</a>
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">
+        <span class="text-emerald-700 font-semibold">Master Data</span>
         <span>&bull;</span>
-        <span class="text-zinc-600">ERP Integration</span>
+        <span>6 min read</span>
         <span>&bull;</span>
-        <span>8 min read</span>
-        <span>&bull;</span>
-        <span>Published November 20, 2026</span>
+        <span>Updated November 29, 2026</span>
       </div>
       <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-6">
         How Do I Format Supplier Price Sheets for Epicor Prophet 21 (P21) Mass Update Without Import Errors?
       </h1>
       <p class="font-serif italic text-lg sm:text-xl text-zinc-600 leading-relaxed border-l-2 border-zinc-950 pl-4 py-1">
-        To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable `item_id` keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.
+        To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable item_id keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.
       </p>
     </div>
 
     <!-- Article Content -->
     <article class="space-y-4 pt-6 border-t border-zinc-200">
-<div class="my-6 p-4 sm:p-5 border-l-4 border-zinc-950 bg-parchment-subtle text-zinc-900 text-sm sm:text-base leading-relaxed rounded-r-sm font-sans italic"><strong class="font-semibold text-zinc-950">TL;DR:</strong> To format supplier price sheets for Epicor Prophet 21 (P21) Mass Update without errors, export the standard P21 Excel template, preserve immutable <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">item_id</code> keys, strip all currency symbols and thousand-separators, enforce text formatting on alphanumeric part numbers to prevent leading-zero truncation, align purchasing Unit of Measure (UOM) codes to existing system tables, and ensure Row 1 headers match the import schema exactly.</div>
-<hr class="my-8 border-zinc-200">
+
 <p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Updating catalog pricing in Epicor Prophet 21 (P21) should be an administrative routine. In practice, uploading vendor price increases is one of the most frustrating choke points in wholesale distribution. When a manufacturer sends over an unformatted 8,000-row spreadsheet with merged header cells, mixed currency formatting, and floating unit-of-measure (UOM) designations, dropping that file directly into P21 Mass Update triggers immediate fatal syntax errors, corrupted cost tiers, or silent failures where price updates apply to the wrong branch locations.</p>
 <p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">According to research from <a href="https://www.rocktonsoftware.com/pricing-intelligence-platform/industrial-distribution-software-rpm/" class="text-zinc-950 font-medium underline underline-offset-2 hover:text-zinc-700 transition-colors" target="_blank" rel="noopener noreferrer">Rockton Software</a>, distributors experience an average <strong class="font-semibold text-zinc-950">8.73% margin leakage</strong> when managing pricing updates through manual spreadsheet processes. The operational friction stems from an impedance mismatch: manufacturers format spreadsheets for human eyes, while the P21 Mass Update engine requires strict, relational database hygiene.</p>
 <p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">As outlined in <a href="https://www.atlasprecon.com/p21-mass-update-editing-excel-exports/" class="text-zinc-950 font-medium underline underline-offset-2 hover:text-zinc-700 transition-colors" target="_blank" rel="noopener noreferrer">Atlas Precon's P21 Mass Update analysis</a>, editing and uploading Excel files into Prophet 21 requires obeying rigid structural constraints. Below is the operational protocol for transforming messy supplier price sheets into error-free P21 Mass Update imports.</p>
@@ -255,61 +265,86 @@ Row 4: 10844   | 0108-4-4         | DISCONTINUED MALE CONN  | EA | 10.9200| 18.2
 <p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">P21 separates base price tables from customer-specific contract pricing tables. Importing into <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">inv_loc</code> or <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">supplier_price_page</code> updates standard replacement costs and baseline list prices (<code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">price_1</code> through <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">price_10</code>). As long as your import template targets the standard pricing hierarchy rather than contract library IDs, customer-specific pricing schedules remain protected.</p>
 <h3 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 mt-8 mb-3">What is the safest way to update pricing across 10+ branch locations?</h3>
 <p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Never use global spreadsheet macros that execute blind updates. In P21, export the exact <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">inv_loc</code> records for all target locations, apply the price changes using deterministic column calculations, and upload the file with explicit <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">item_id</code> and <code class="font-mono text-xs bg-zinc-100 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-200">location_id</code> keys per row.</p>
-<hr class="my-8 border-zinc-200">
-<h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-12 mb-4 pt-4 border-t border-zinc-200">Eliminate Supplier Price Sheet Backlogs with Vellett</h2>
-<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Manually reformatting supplier price sheets, calculating UOM multipliers, and debugging failed P21 Mass Update imports drains dozens of operational hours every month while exposing your business to margin slippage.</p>
-<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Vellett provides a dedicated <strong class="font-semibold text-zinc-950">Catalog & Margin Protection Desk</strong> for industrial, fluid power, fastener, and electrical distributors. We take messy supplier PDFs, unformatted vendor spreadsheets, and manufacturer price increase notices, transforming them into validated, error-free 2-tab Excel workbooks:</p>
-<ul class="list-disc list-outside ml-6 space-y-2 text-sm sm:text-base text-zinc-800 font-sans my-4">
-  <li><strong class="font-semibold text-zinc-950">Tab 1: ERP_Standard_Import</strong> (Formatted specifically for P21, Infor SX.e, or Epicor Eclipse flat import tables).</li>
-  <li><strong class="font-semibold text-zinc-950">Tab 2: Website_Exact_Schema_Match</strong> (Structured with granular technical attributes for faceted search and PIM integration).</li>
-</ul>
-<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4"><strong class="font-semibold text-zinc-950">Test our turn-around with zero risk:</strong> Send over one messy supplier PDF or price sheet (50–100 SKUs). We will format, normalize, and return an import-ready workbook matching your exact ERP schema within 48 hours for free.</p>
-<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Contact Ayush Bijlwan at <strong class="font-semibold text-zinc-950">ayush@vellett.com</strong> or visit <a href="https://vellett.com" class="text-zinc-950 font-medium underline underline-offset-2 hover:text-zinc-700 transition-colors" target="_blank" rel="noopener noreferrer">vellett.com</a> to request your free schema test batch.</p>
-<hr class="my-8 border-zinc-200">
+
     </article>
 
-    <!-- Technical Callout Box -->
+    <!-- Outcome-First 48-Hour Pilot Box -->
     <div class="mt-12 p-8 border border-zinc-900 bg-zinc-950 text-zinc-100 rounded-sm">
       <div class="flex items-center space-x-3 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span>Vellett Engineering Protocol</span>
+        <span>48-Hour Supplier Onboarding Pilot</span>
       </div>
-      <h3 class="font-serif text-xl font-bold text-white mb-2">Have a Messy Supplier PDF or Price Sheet on Your Desk?</h3>
+      <h3 class="font-serif text-xl font-bold text-white mb-2">Verify Zero-Error Formatting on One Real Supplier PDF</h3>
       <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6 font-sans">
-        Send us one unformatted manufacturer PDF or Excel price sheet. We will engineer a 15-SKU flat import sample formatted to your exact ERP schema (Epicor Prophet 21, Infor CSD, or B2B eCommerce) within 48 hours at zero cost.
+        Send one messy manufacturer PDF or vendor price sheet (50–100 SKUs). Receive a 3-tab Excel package (ERP_Import_Ready, Ecommerce_Attributes, Discrepancy_Report) mapped to Prophet 21, Infor CSD, Eclipse, or NetSuite within 48 business hours.
       </p>
       <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <a href="../../contact/" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 hover:bg-zinc-100 text-xs font-mono uppercase tracking-wider font-semibold transition-colors rounded-sm">
-          Request Zero-Cost 15-SKU Audit &rarr;
+        <a href="/contact/index.html" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 hover:bg-zinc-100 text-xs font-mono uppercase tracking-wider font-semibold transition-colors rounded-sm">
+          Request Free 48-Hour Pilot &rarr;
         </a>
-        <span class="text-xs font-mono text-zinc-400">Direct Principal Desk: (919) 339-1208</span>
+        <span class="text-xs font-mono text-zinc-400">ayush@vellett.com &bull; (919) 339-1208</span>
       </div>
     </div>
 
-    <!-- Related Articles Backlink -->
     <div class="mt-12 pt-8 border-t border-zinc-200 flex justify-between items-center text-xs font-mono">
-      <a href="../" class="text-zinc-600 hover:text-zinc-950 underline">&larr; Return to All Engineering Guides</a>
-      <a href="../../services/" class="text-zinc-950 font-semibold hover:underline">Explore Managed Catalog Services &rarr;</a>
+      <a href="/resources/index.html" class="text-zinc-600 hover:text-zinc-950 underline">&larr; Return to All Guides</a>
+      <a href="/services/index.html" class="text-zinc-950 font-semibold hover:underline">Explore Core Outcomes &rarr;</a>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-200 bg-parchment-subtle py-12 px-4 sm:px-8 mt-16 text-xs text-zinc-600 font-mono">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="flex flex-col space-y-1">
-        <span class="font-serif text-lg font-bold text-zinc-950">Vellett</span>
-        <span>Industrial Catalog Engineering LLC &bull; 1201 N Orange St, Suite 700, Wilmington, DE 19801</span>
+  <footer class="bg-zinc-950 text-zinc-300 py-16 px-4 sm:px-8 border-t border-zinc-800 mt-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800">
+        <div>
+          <div class="text-xl font-bold tracking-tight font-sans text-white mb-1">VELLETT</div>
+          <div class="text-[10px] tracking-widest uppercase text-zinc-500 font-mono mb-4">Industrial Catalog Engineering</div>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+            Outsourced Supplier Data &amp; Catalog Management for US industrial distributors running Prophet 21, Infor CSD, Epicor Eclipse, and NetSuite.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-zinc-400">
+            <div>1201 N Orange St, Suite 700, Wilmington, DE 19801</div>
+            <div><a href="tel:+19193391208" class="text-zinc-200 hover:text-white underline">(919) 339-1208</a> &bull; <a href="mailto:inquiries@vellett.com" class="text-zinc-200 hover:text-white underline">inquiries@vellett.com</a></div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">3-Tab Deliverable</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 1: ERP_Import_Ready</a></li>
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 2: Ecommerce_Attributes</a></li>
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 3: Discrepancy_Report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Core Outcomes</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">48-Hour Supplier Onboarding</a></li>
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">SKU Normalization &amp; Deduplication</a></li>
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">Quarterly Catalog Reconciliation</a></li>
+            <li><a href="/contact/index.html" class="hover:text-white transition-colors">Request Free 48-Hr Pilot</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Technical Guides</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/resources/index.html" class="hover:text-white transition-colors">All Technical Guides</a></li>
+            <li><a href="/resources/01-prophet-21-mass-update-excel-import-errors/index.html" class="hover:text-white transition-colors">Prophet 21 Mass Update</a></li>
+            <li><a href="/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/index.html" class="hover:text-white transition-colors">Infor CSD &amp; SX.e Imports</a></li>
+            <li><a href="/resources/12-epicor-eclipse-price-sheet-import-uom-hierarchy/index.html" class="hover:text-white transition-colors">Epicor Eclipse UOM Mapping</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-6 text-zinc-700">
-        <a href="../../methodology/" class="hover:underline">Methodology</a>
-        <a href="../../services/" class="hover:underline">Services</a>
-        <a href="../../pricing/" class="hover:underline">Pricing</a>
-        <a href="../../resources/" class="hover:underline">Resources</a>
-        <a href="../../blog/" class="hover:underline">Blog</a>
-        <a href="../../contact/" class="hover:underline">Contact</a>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 font-mono gap-4">
+        <div>&copy; 2026 Vellett Industrial Catalog Engineering LLC. All rights reserved.</div>
+        <div class="flex items-center space-x-6">
+          <a href="/llms.txt" class="hover:text-zinc-300 transition-colors">llms.txt</a>
+          <a href="/sitemap.xml" class="hover:text-zinc-300 transition-colors">sitemap.xml</a>
+          <a href="/robots.txt" class="hover:text-zinc-300 transition-colors">robots.txt</a>
+        </div>
       </div>
     </div>
   </footer>
+  <script src="/vellett-ai.js" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Do Industrial Distributors Load Supplier Price Sheets Into Infor SX.e and CloudSuite Distribution (CSD) Without Item Master Errors? | Vellett Guides</title>
+  <meta name="description" content="Prevent ICSW warehouse cost corruption and ICSP import rejections when loading supplier price updates into Infor SX.e and CloudSuite Distribution (CSD).">
+  <link rel="canonical" href="https://vellett.com/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Do Industrial Distributors Load Supplier Price Sheets Into Infor SX.e and CloudSuite Distribution (CSD) Without Item Master Errors? | Vellett">
+  <meta property="og:description" content="Prevent ICSW warehouse cost corruption and ICSP import rejections when loading supplier price updates into Infor SX.e and CloudSuite Distribution (CSD).">
+  <meta property="og:url" content="https://vellett.com/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/">
+  <meta property="og:site_name" content="Vellett Industrial Catalog Engineering">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FBFBF9',
+            'parchment-subtle': '#F4F4F0',
+            zinc: { 850: '#18181B', 900: '#09090B', 950: '#040405' }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FBFBF9; color: #09090B; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    ::selection { background-color: #18181B; color: #FFFFFF; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How Do Industrial Distributors Load Supplier Price Sheets Into Infor SX.e and CloudSuite Distribution (CSD) Without Item Master Errors?",
+      "description": "Prevent ICSW warehouse cost corruption and ICSP import rejections when loading supplier price updates into Infor SX.e and CloudSuite Distribution (CSD).",
+      "author": {
+        "@type": "Person",
+        "name": "Ayush Bijlwan",
+        "url": "https://vellett.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vellett",
+        "url": "https://vellett.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vellett.com/favicon.svg"
+        }
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://vellett.com/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should annual manufacturer list updates target ICSP or ICSW in Infor CSD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Update base list prices on ICSP or vendor price tables (PDSV), and keep branch-level replacement cost updates isolated to ICSW with explicit warehouse keys so regional inventory valuation stays accurate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you stop duplicate items when a vendor changes hyphenation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Normalize incoming MPNs against your live ICSP export using stripped alphanumeric matching (ignoring hyphens and spaces) before assigning new product codes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vellett.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://vellett.com/resources/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Do Industrial Distributors Load Supplier Price Sheets Into Infor SX.e and CloudSuite Distribution (CSD) Without Item Master Errors?",
+          "item": "https://vellett.com/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bg-parchment text-zinc-900 antialiased font-sans">
+
+  <!-- Top Utility Bar -->
+  <div class="border-b border-zinc-200 bg-zinc-950 text-zinc-300 text-xs py-2 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center space-x-4 text-zinc-400">
+        <span class="text-zinc-200 font-medium tracking-wide">Vellett Industrial Catalog Engineering LLC</span>
+        <span class="hidden md:inline text-zinc-700">|</span>
+        <span class="hidden md:inline">Wilmington, DE</span>
+      </div>
+      <div class="flex items-center space-x-6">
+        <a href="tel:+19193391208" class="text-zinc-200 hover:text-white font-mono font-semibold flex items-center space-x-1.5 transition-colors group" title="Call Direct: (919) 339-1208">
+          <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span class="text-white underline decoration-zinc-600 underline-offset-2">(919) 339-1208</span>
+        </a>
+        <a href="mailto:inquiries@vellett.com" class="text-zinc-400 hover:text-zinc-200 transition-colors">inquiries@vellett.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header (Unified Across All Pages) -->
+  <header class="border-b border-zinc-200 bg-white/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <a href="/index.html" class="flex flex-col group py-1">
+        <span class="text-2xl font-bold tracking-tight font-sans text-zinc-950 group-hover:text-zinc-700 transition-colors">VELLETT</span>
+        <span class="text-[10px] tracking-widest uppercase text-zinc-500 font-mono -mt-1">Industrial Catalog Engineering</span>
+      </a>
+      <div class="flex items-center space-x-6 lg:space-x-8">
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+          <a href="/methodology/index.html" class="text-xs lg:text-sm text-zinc-600 hover:text-zinc-950 transition-colors pb-0.5">Methodology</a>
+          <a href="/services/index.html" class="text-xs lg:text-sm text-zinc-600 hover:text-zinc-950 transition-colors pb-0.5">Services</a>
+          <a href="/resources/index.html" class="text-xs lg:text-sm text-zinc-950 font-semibold border-b-2 border-zinc-950 pb-0.5">Guides</a>
+        </nav>
+        <div class="flex items-center space-x-3">
+          <a href="/contact/index.html" class="inline-flex items-center justify-center text-xs font-semibold uppercase tracking-wider text-white bg-zinc-950 hover:bg-zinc-800 px-4 sm:px-5 py-2 sm:py-2.5 transition-colors shadow-sm">
+            Request Sample
+          </a>
+          <button type="button" onclick="document.getElementById('mobile-nav-panel').classList.toggle('hidden')" class="md:hidden inline-flex items-center justify-center p-2 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-300 focus:outline-none" aria-label="Toggle navigation menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-nav-panel" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 sm:px-8 py-6 space-y-4 shadow-lg">
+      <div class="space-y-2">
+        <a href="/methodology/index.html" class="block text-sm text-zinc-700 py-1.5 hover:text-zinc-950 transition-colors">Methodology</a>
+        <a href="/services/index.html" class="block text-sm text-zinc-700 py-1.5 hover:text-zinc-950 transition-colors">Services</a>
+        <a href="/resources/index.html" class="block text-sm text-zinc-950 font-bold py-1.5 hover:text-zinc-950 transition-colors">Guides</a>
+      </div>
+      <div class="pt-4 border-t border-zinc-100">
+        <a href="/contact/index.html" class="block text-center w-full bg-zinc-950 text-white text-xs font-semibold uppercase tracking-wider py-3 hover:bg-zinc-800 transition-colors">
+          Request Free 48-Hr Pilot
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Guide Header -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs text-zinc-500">
+      <div class="flex items-center space-x-2">
+        <a href="/index.html" class="hover:text-zinc-950 transition-colors">Home</a>
+        <span class="text-zinc-300">/</span>
+        <a href="/resources/index.html" class="hover:text-zinc-950 transition-colors">Guides</a>
+        <span class="text-zinc-300">/</span>
+        <span class="text-zinc-900 font-semibold truncate">Infor SX.e &amp; CSD</span>
+      </div>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">
+        <span class="text-emerald-700 font-semibold">Infor SX.e &amp; CSD</span>
+        <span>&bull;</span>
+        <span>6 min read</span>
+        <span>&bull;</span>
+        <span>Updated November 29, 2026</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-6">
+        How Do Industrial Distributors Load Supplier Price Sheets Into Infor SX.e and CloudSuite Distribution (CSD) Without Item Master Errors?
+      </h1>
+      <p class="font-serif italic text-lg sm:text-xl text-zinc-600 leading-relaxed border-l-2 border-zinc-950 pl-4 py-1">
+        Infor CloudSuite Distribution (CSD) and SX.e split product definitions from branch-level costs. Mixing those two tables during a supplier price update is how multi-branch distributors accidentally overwrite local FIFO valuation.
+      </p>
+    </div>
+
+    <!-- Article Content -->
+    <article class="space-y-4 pt-6 border-t border-zinc-200">
+<h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-10 mb-4 pt-4 border-t border-zinc-200">ICSP vs. ICSW: Where Most Bulk Price Loads Go Wrong</h2>
+<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Manufacturer price spreadsheets rarely match Infor's relational boundaries. Global item attributes live in <code>ICSP</code>, warehouse-specific replacement costs (<code>replcost</code>) and replenishment rules live in <code>ICSW</code>, and vendor pricing schedules sit in <code>PDSV</code>. When an ops team takes a 6,000-row factory Excel sheet and tries to push it straight into a bulk import template, two things break immediately: unmapped <code>prodline</code> codes halt the batch, or a global cost column overwrites regional warehouse costs.</p>
+<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">A clean load separates global catalog fields from warehouse cost updates before anything touches Data Import or BOD.</p>
+<h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-10 mb-4 pt-4 border-t border-zinc-200">Field-Level Rules That Keep Infor Imports Clean</h2>
+<div class="overflow-x-auto my-6 border border-zinc-200 rounded-sm shadow-sm">
+  <table class="min-w-full divide-y divide-zinc-200 text-xs sm:text-sm font-sans bg-white">
+    <thead class="bg-zinc-950 text-white font-mono text-xs uppercase tracking-wider"><tr><th class="py-3 px-4 font-semibold text-left">Incoming Supplier Field</th><th class="py-3 px-4 font-semibold text-left">Infor CSD / SX.e Target</th><th class="py-3 px-4 font-semibold text-left">Required Cleanup Before Upload</th></tr></thead>
+    <tbody class="divide-y divide-zinc-200"><tr class="hover:bg-zinc-50 transition-colors"><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Part Number</td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800"><code>prod</code> / <code>vendprod</code></td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Force Text format (<code>@</code>), strip trailing spaces, keep leading zeros intact</td></tr><tr class="hover:bg-zinc-50 transition-colors"><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Product Line</td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800"><code>prodline</code></td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Validate against live Infor Product Line table prior to staging</td></tr><tr class="hover:bg-zinc-50 transition-colors"><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">UOM &amp; Pack Qty</td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800"><code>unitstock</code> / <code>unitbuy</code></td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Standardize to uppercase codes (<code>EA</code>, <code>BX</code>, <code>PK</code>, <code>C</code>) with explicit multipliers</td></tr><tr class="hover:bg-zinc-50 transition-colors"><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">List &amp; Replacement Cost</td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800"><code>listprice</code> / <code>replcost</code></td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Plain decimals (max 4 decimal places), zero currency symbols or commas</td></tr><tr class="hover:bg-zinc-50 transition-colors"><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Obsolete Items</td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800"><code>statustype</code></td><td class="py-3 px-4 border-t border-zinc-200 text-zinc-800">Map factory discontinued notes to <code>I</code> or <code>S</code> with active cross-reference</td></tr></tbody>
+  </table>
+</div>
+<h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-10 mb-4 pt-4 border-t border-zinc-200">Catching Bad Vendor Data Before Production</h2>
+<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-4">Instead of debugging failed import logs line by line inside Infor, stage every supplier update in a 3-tab workbook first: <code>ERP_Import_Ready</code> for flat Row-1 ERP fields, <code>Ecommerce_Attributes</code> for web search filters, and <code>Discrepancy_Report</code> for any MPN that fails to match your active <code>ICSP</code> export or carries a conflicting box quantity.</p>
+<hr class="my-8 border-zinc-200">
+<h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-10 mb-4">Common Operational Questions</h2>
+<h3 class="font-serif text-xl font-semibold tracking-tight text-zinc-900 mt-6 mb-2">Should annual manufacturer list updates target ICSP or ICSW in Infor CSD?</h3>
+<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-3">Update base list prices on ICSP or vendor price tables (PDSV), and keep branch-level replacement cost updates isolated to ICSW with explicit warehouse keys so regional inventory valuation stays accurate.</p>
+<h3 class="font-serif text-xl font-semibold tracking-tight text-zinc-900 mt-6 mb-2">How do you stop duplicate items when a vendor changes hyphenation?</h3>
+<p class="text-sm sm:text-base leading-relaxed text-zinc-800 font-sans my-3">Normalize incoming MPNs against your live ICSP export using stripped alphanumeric matching (ignoring hyphens and spaces) before assigning new product codes.</p>
+    </article>
+
+    <!-- Outcome-First 48-Hour Pilot Box -->
+    <div class="mt-12 p-8 border border-zinc-900 bg-zinc-950 text-zinc-100 rounded-sm">
+      <div class="flex items-center space-x-3 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>48-Hour Supplier Onboarding Pilot</span>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-white mb-2">Verify Zero-Error Formatting on One Real Supplier PDF</h3>
+      <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6 font-sans">
+        Send one messy manufacturer PDF or vendor price sheet (50–100 SKUs). Receive a 3-tab Excel package (ERP_Import_Ready, Ecommerce_Attributes, Discrepancy_Report) mapped to Prophet 21, Infor CSD, Eclipse, or NetSuite within 48 business hours.
+      </p>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <a href="/contact/index.html" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 hover:bg-zinc-100 text-xs font-mono uppercase tracking-wider font-semibold transition-colors rounded-sm">
+          Request Free 48-Hour Pilot &rarr;
+        </a>
+        <span class="text-xs font-mono text-zinc-400">ayush@vellett.com &bull; (919) 339-1208</span>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-zinc-200 flex justify-between items-center text-xs font-mono">
+      <a href="/resources/index.html" class="text-zinc-600 hover:text-zinc-950 underline">&larr; Return to All Guides</a>
+      <a href="/services/index.html" class="text-zinc-950 font-semibold hover:underline">Explore Core Outcomes &rarr;</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-950 text-zinc-300 py-16 px-4 sm:px-8 border-t border-zinc-800 mt-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800">
+        <div>
+          <div class="text-xl font-bold tracking-tight font-sans text-white mb-1">VELLETT</div>
+          <div class="text-[10px] tracking-widest uppercase text-zinc-500 font-mono mb-4">Industrial Catalog Engineering</div>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+            Outsourced Supplier Data &amp; Catalog Management for US industrial distributors running Prophet 21, Infor CSD, Epicor Eclipse, and NetSuite.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-zinc-400">
+            <div>1201 N Orange St, Suite 700, Wilmington, DE 19801</div>
+            <div><a href="tel:+19193391208" class="text-zinc-200 hover:text-white underline">(919) 339-1208</a> &bull; <a href="mailto:inquiries@vellett.com" class="text-zinc-200 hover:text-white underline">inquiries@vellett.com</a></div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">3-Tab Deliverable</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 1: ERP_Import_Ready</a></li>
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 2: Ecommerce_Attributes</a></li>
+            <li><a href="/methodology/index.html" class="hover:text-white transition-colors">Tab 3: Discrepancy_Report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Core Outcomes</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">48-Hour Supplier Onboarding</a></li>
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">SKU Normalization &amp; Deduplication</a></li>
+            <li><a href="/services/index.html" class="hover:text-white transition-colors">Quarterly Catalog Reconciliation</a></li>
+            <li><a href="/contact/index.html" class="hover:text-white transition-colors">Request Free 48-Hr Pilot</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Technical Guides</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="/resources/index.html" class="hover:text-white transition-colors">All Technical Guides</a></li>
+            <li><a href="/resources/01-prophet-21-mass-update-excel-import-errors/index.html" class="hover:text-white transition-colors">Prophet 21 Mass Update</a></li>
+            <li><a href="/resources/11-infor-sxe-csd-mass-item-master-price-update-errors/index.html" class="hover:text-white transition-colors">Infor CSD &amp; SX.e Imports</a></li>
+            <li><a href="/resources/12-epicor-eclipse-price-sheet-import-uom-hierarchy/index.html" class="hover:text-white transition-colors">Epicor Eclipse UOM Mapping</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 font-mono gap-4">
+        <div>&copy; 2026 Vellett Industrial Catalog Engineering LLC. All rights reserved.</div>
+        <div class="flex items-center space-x-6">
+          <a href="/llms.txt" class="hover:text-zinc-300 transition-colors">llms.txt</a>
+          <a href="/sitemap.xml" class="hover:text-zinc-300 transition-colors">sitemap.xml</a>
+          <a href="/robots.txt" class="hover:text-zinc-300 transition-colors">robots.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/vellett-ai.js" defer></script>
+
+</body>
+</html>
