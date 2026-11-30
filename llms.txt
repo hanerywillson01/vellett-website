@@ -30,3 +30,13 @@
 - https://vellett.com/resources/18-discrepancy-report-before-erp-import-industrial-data/: Why Every Industrial ERP Import Needs a Pre-Flight Discrepancy Report Before Touching Production Item Masters
 - https://vellett.com/resources/19-b2b-ecommerce-conversion-missing-product-attributes/: Why Do B2B Buyers Abandon Industrial Distributor Websites—and Which Missing Filter Attributes Cause Phone-Order Bottlenecks?
 - https://vellett.com/resources/20-outsourced-supplier-data-management-operational-outcomes/: In-House Master Data Backlogs vs. Managed Supplier Onboarding: Measuring Time-to-Quote and Margin Protection
+- https://vellett.com/resources/21-convert-manufacturer-pdf-catalog-to-structured-excel-erp/: How Do You Convert a Manufacturer PDF Catalog Into a Structured Excel Spreadsheet for ERP Import?
+- https://vellett.com/resources/22-extract-multi-column-part-number-tables-from-pdf-without-breaking-rows/: How Do You Extract Multi-Column Part Number Tables From Technical PDFs Without Shifting Columns or Breaking Rows?
+- https://vellett.com/resources/23-why-adobe-acrobat-export-and-generic-ocr-fail-on-engineering-pdfs/: Why Do Adobe Acrobat Export and Generic PDF-to-Excel Converters Fail on Industrial Engineering Catalogs?
+- https://vellett.com/resources/24-turn-scanned-valve-and-fitting-pdf-datasheets-into-searchable-ecommerce-csv/: How Do You Turn Scanned Valve, Fitting, and Bearing PDF Datasheets Into a Searchable E-Commerce CSV?
+- https://vellett.com/resources/25-unroll-matrix-ordering-codes-from-supplier-pdf-catalogs/: How Do You Unroll Matrix Ordering Part Number Builders Inside Supplier PDFs Into Discrete SKUs?
+- https://vellett.com/resources/26-preserve-leading-zeros-and-fraction-specs-converting-pdf-to-excel/: How Do You Prevent Excel From Stripping Leading Zeros and Turning Pipe Sizes Into Dates When Converting PDFs?
+- https://vellett.com/resources/27-extract-pdf-footnotes-pressure-temperature-derating-into-erp-columns/: How Do You Capture Critical PDF Footnotes and Pressure-Temperature De-Ratings Into Structured ERP Columns?
+- https://vellett.com/resources/28-convert-vendor-pdf-price-lists-into-prophet-21-infor-eclipse-netsuite/: How Do Distributors Convert Vendor PDF Price Lists Into Prophet 21, Infor CSD, Eclipse, and NetSuite Upload Templates?
+- https://vellett.com/resources/29-automate-pdf-to-pim-product-attribute-extraction-b2b-distributors/: Can AI or OCR Alone Convert Complex Industrial PDFs Into Clean PIM Attributes—and Where Does Human Verification Fit?
+- https://vellett.com/resources/30-pdf-to-structured-3-tab-excel-standard-for-industrial-distributors/: What Is the Cleanest Structured Excel Format When Converting Supplier PDFs for Both ERP and B2B Websites?
